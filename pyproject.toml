@@ -1,0 +1,51 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "zynu-websearch"
+version = "1.0.0"
+description = "Universal keyless web-search and page-fetch MCP server — works with any AI agent"
+readme = "README.md"
+license = {text = "MIT"}
+requires-python = ">=3.10"
+authors = [
+    {name = "Zynu", email = "hello@izynu.github.io"}
+]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+    "Topic :: Software Development :: Libraries :: Python Modules",
+]
+dependencies = [
+    "mcp>=1.2.0",
+    "httpx>=0.27",
+    "beautifulsoup4>=4.12",
+    "lxml>=5.0",
+]
+
+[project.optional-dependencies]
+pdf = ["pypdf>=4.0"]
+encoding = ["charset-normalizer>=3.0"]
+dev = ["pytest>=8.0", "ruff>=0.5"]
+http = ["uvicorn>=0.30", "starlette>=0.37"]
+
+[project.scripts]
+zynu-websearch = "zynu_websearch.cli:main"
+
+[tool.setuptools]
+packages = ["zynu_websearch", "zynu_websearch.engines"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["live: hits the real network"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py310"

@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zynu-Websearch: Universal keyless web-search MCP server for any AI agent">
+  <title>Zynu-Websearch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo" aria-label="Zynu-Websearch home">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.1"/>
+          <path d="M8 12h16M8 16h12M8 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="4" stroke="currentColor" stroke-width="2" fill="none"/>
+        </svg>
+        <span>Zynu-Websearch</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/docs.html" class="nav-link">Documentation</a>
+        <a href="https://github.com/izynu/Zynu-Websearch" class="nav-link" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Universal keyless web-search for any AI agent</h1>
+          <p class="hero-subtitle">27 search engines. Zero API keys. Works with Claude, Cursor, Continue, Zed, Copilot, and any MCP-compatible client.</p>
+          <div class="hero-actions">
+            <a href="/docs.html#getting-started" class="btn btn-primary">Get Started</a>
+            <a href="https://github.com/izynu/Zynu-Websearch" class="btn btn-secondary" target="_blank" rel="noopener">View on GitHub</a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="glass-card">
+            <pre class="code-preview"><code><span class="keyword">pip</span> <span class="function">install</span> zynu-websearch
+<span class="comment"># or</span>
+<span class="keyword">pip</span> <span class="function">install</span> zynu-websearch[pdf]</code></pre>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="features">
+      <div class="container">
+        <h2>Built for production</h2>
+        <div class="feature-grid">
+          <article class="feature-card glass-card">
+            <h3>Universal compatibility</h3>
+            <p>Implements the Model Context Protocol specification. Works with any client that supports MCP — no vendor lock-in.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>27 engines, zero keys</h3>
+            <p>Brave, Bing, DuckDuckGo, Wikipedia, GitHub, Hacker News, arXiv, and more. All keyless. All parallel.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Reciprocal rank fusion</h3>
+            <p>Results fused across engines. Agreement scored per index family — Bing, Yahoo, and DDG count as one independent signal.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Off-topic filtering</h3>
+            <p>Keyless engines sometimes return unrelated SERPs. Results sharing no terms with your query are dropped before fusion.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>Query-focused reading</h3>
+            <p>Pass a query to <code>fetch_url</code> and only relevant passages return. A 54k character page yields ~2k relevant characters.</p>
+          </article>
+          <article class="feature-card glass-card">
+            <h3>SSRF protection</h3>
+            <p>Hostname resolution validates every IP. Private ranges, metadata endpoints, and redirect chains blocked by default.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="engines">
+      <div class="container">
+        <h2>Search engines</h2>
+        <div class="engine-groups">
+          <div class="engine-group glass-card">
+            <h3>Web</h3>
+            <ul>
+              <li>brave</li>
+              <li>bing</li>
+              <li>yahoo</li>
+              <li>duckduckgo</li>
+              <li>wiby</li>
+              <li>marginalia</li>
+            </ul>
+          </div>
+          <div class="engine-group glass-card">
+            <h3>API</h3>
+            <ul>
+              <li>wikipedia</li>
+              <li>wikinews</li>
+              <li>wikidata</li>
+              <li>mwmbl</li>
+            </ul>
+          </div>
+          <div class="engine-group glass-card">
+            <h3>News</h3>
+            <ul>
+              <li>bingnews</li>
+              <li>gnews</li>
+            </ul>
+          </div>
+          <div class="engine-group glass-card">
+            <h3>Code</h3>
+            <ul>
+              <li>github</li>
+              <li>gitlab</li>
+              <li>stackexchange</li>
+              <li>npm</li>
+              <li>crates</li>
+            </ul>
+          </div>
+          <div class="engine-group glass-card">
+            <h3>Social</h3>
+            <ul>
+              <li>hn</li>
+              <li>lemmy</li>
+            </ul>
+          </div>
+          <div class="engine-group glass-card">
+            <h3>Groups</h3>
+            <ul>
+              <li>web</li>
+              <li>news</li>
+              <li>code</li>
+              <li>academic</li>
+              <li>social</li>
+              <li>indie</li>
+              <li>all</li>
+              <li>fast</li>
+              <li>api</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="clients">
+      <div class="container">
+        <h2>Client configuration</h2>
+        <div class="client-tabs">
+          <nav class="tab-nav" aria-label="Client examples">
+            <button class="tab-btn active" data-tab="claude" role="tab" aria-selected="true">Claude Code</button>
+            <button class="tab-btn" data-tab="cursor" role="tab" aria-selected="false">Cursor</button>
+            <button class="tab-btn" data-tab="continue" role="tab" aria-selected="false">Continue</button>
+            <button class="tab-btn" data-tab="zed" role="tab" aria-selected="false">Zed</button>
+            <button class="tab-btn" data-tab="generic" role="tab" aria-selected="false">Generic MCP</button>
+          </nav>
+          <div class="tab-panels">
+            <div class="tab-panel active" id="claude" role="tabpanel">
+              <pre><code>claude mcp add zynu-websearch --scope user -- zynu-websearch</code></pre>
+            </div>
+            <div class="tab-panel" id="cursor" role="tabpanel">
+              <pre><code>{
+  "mcpServers": {
+    "zynu-websearch": {
+      "command": "zynu-websearch"
+    }
+  }
+}</code></pre>
+            </div>
+            <div class="tab-panel" id="continue" role="tabpanel">
+              <pre><code>{
+  "mcpServers": {
+    "zynu-websearch": {
+      "command": "zynu-websearch"
+    }
+  }
+}</code></pre>
+            </div>
+            <div class="tab-panel" id="zed" role="tabpanel">
+              <pre><code>{
+  "mcp": {
+    "servers": {
+      "zynu-websearch": {
+        "command": "zynu-websearch"
+      }
+    }
+  }
+}</code></pre>
+            </div>
+            <div class="tab-panel" id="generic" role="tabpanel">
+              <pre><code>{
+  "mcpServers": {
+    "zynu-websearch": {
+      "command": "zynu-websearch"
+    }
+  }
+}</code></pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-nav">
+        <a href="/docs.html">Documentation</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="https://github.com/izynu/Zynu-Websearch" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="copyright">MIT Licensed · Copyright © 2024 Zynu</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

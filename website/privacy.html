@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zynu-Websearch Privacy Policy">
+  <title>Privacy Policy · Zynu-Websearch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo" aria-label="Zynu-Websearch home">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.1"/>
+          <path d="M8 12h16M8 16h12M8 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="4" stroke="currentColor" stroke-width="2" fill="none"/>
+        </svg>
+        <span>Zynu-Websearch</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/docs.html" class="nav-link">Documentation</a>
+        <a href="https://github.com/izynu/Zynu-Websearch" class="nav-link" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-main">
+    <div class="container">
+      <article class="legal-content glass-card">
+        <h1>Privacy Policy</h1>
+        <p class="last-updated">Last updated: December 2024</p>
+
+        <section>
+          <h2>1. Data We Do Not Collect</h2>
+          <p>Zynu-Websearch is a self-hosted MCP server that runs on your infrastructure. We do not operate any centralized service, and we do not collect, store, or process any of your data.</p>
+          <ul>
+            <li>No search queries are logged or transmitted to us</li>
+            <li>No fetched page content is stored by us</li>
+            <li>No user identifiers, API keys, or credentials are collected</li>
+            <li>No analytics, telemetry, or usage tracking</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>2. Network Requests</h2>
+          <p>When you use Zynu-Websearch, the server makes HTTP requests to public search engines and websites to fulfill search and fetch operations. These requests:</p>
+          <ul>
+            <li>Go directly to the search engine or target website</li>
+            <li>Include only the query or URL you requested</li>
+            <li>Use rotating standard browser User-Agent strings</li>
+            <li>Do not include any identifying information about you or your environment</li>
+          </ul>
+          <p>Search engines and websites you query may log requests according to their own privacy policies.</p>
+        </section>
+
+        <section>
+          <h2>3. Local Caching</h2>
+          <p>Zynu-Websearch maintains an in-memory cache on your server:</p>
+          <ul>
+            <li>Search results cached for 5 minutes (configurable)</li>
+            <li>Fetched page content cached for 15 minutes (configurable)</li>
+            <li>Cache exists only in your server's memory</li>
+            <li>Cache is cleared on server restart</li>
+            <li>No persistent storage of queries or results</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>4. Configuration</h2>
+          <p>All configuration is via environment variables on your server. No configuration data is transmitted externally.</p>
+        </section>
+
+        <section>
+          <h2>5. Third-Party Services</h2>
+          <p>Zynu-Websearch queries the following public search engines and APIs. Each has its own privacy policy:</p>
+          <ul>
+            <li>Brave Search, Bing, Yahoo, DuckDuckGo, Wiby, Marginalia</li>
+            <li>Wikipedia, Wikinews, Wikidata, Mwmbl</li>
+            <li>Bing News, Google News (RSS)</li>
+            <li>GitHub, GitLab, Stack Exchange, npm, crates.io</li>
+            <li>Hacker News (Algolia), Lemmy</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>6. Security</h2>
+          <p>Zynu-Websearch includes SSRF protection:</p>
+          <ul>
+            <li>Private IP ranges blocked by default</li>
+            <li>Metadata endpoints blocked</li>
+            <li>Redirect chains validated at each hop</li>
+            <li>Response size limited to 5MB</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>7. Your Responsibilities</h2>
+          <p>As the operator of a Zynu-Websearch instance, you are responsible for:</p>
+          <ul>
+            <li>Complying with the terms of service of search engines you query</li>
+            <li>Respecting robots.txt and rate limits</li>
+            <li>Securing your server and network</li>
+            <li>Any data processed through your instance</li>
+          </ul>
+        </section>
+
+        <section>
+          <h2>8. Changes</h2>
+          <p>This policy may be updated. Changes will be reflected in the repository with a new date.</p>
+        </section>
+
+        <section>
+          <h2>9. Contact</h2>
+          <p>Questions about this policy: open an issue at <a href="https://github.com/izynu/Zynu-Websearch" target="_blank" rel="noopener">github.com/izynu/Zynu-Websearch</a></p>
+        </section>
+      </article>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-nav">
+        <a href="/docs.html">Documentation</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="https://github.com/izynu/Zynu-Websearch" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="copyright">MIT Licensed · Copyright © 2024 Zynu</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>

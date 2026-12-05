@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Zynu-Websearch documentation: installation, configuration, tools reference, and examples">
+  <title>Documentation · Zynu-Websearch</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="style" href="assets/css/main.css">
+  <link rel="stylesheet" href="assets/css/main.css">
+  <link rel="icon" type="image/svg+xml" href="assets/images/favicon.svg">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container">
+      <a href="/" class="logo" aria-label="Zynu-Websearch home">
+        <svg width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <rect width="32" height="32" rx="8" fill="currentColor" opacity="0.1"/>
+          <path d="M8 12h16M8 16h12M8 20h8" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="4" stroke="currentColor" stroke-width="2" fill="none"/>
+        </svg>
+        <span>Zynu-Websearch</span>
+      </a>
+      <nav class="main-nav" aria-label="Main navigation">
+        <a href="/docs.html" class="nav-link active">Documentation</a>
+        <a href="https://github.com/izynu/Zynu-Websearch" class="nav-link" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="docs-main">
+    <div class="container">
+      <div class="docs-layout">
+        <nav class="docs-sidebar" aria-label="Documentation navigation">
+          <ul class="docs-nav">
+            <li><a href="#getting-started" class="docs-nav-link">Getting Started</a></li>
+            <li><a href="#installation" class="docs-nav-link">Installation</a></li>
+            <li><a href="#mcp-registration" class="docs-nav-link">MCP Registration</a></li>
+            <li><a href="#tools" class="docs-nav-link">Tools Reference</a></li>
+            <li><a href="#engines" class="docs-nav-link">Search Engines</a></li>
+            <li><a href="#configuration" class="docs-nav-link">Configuration</a></li>
+            <li><a href="#cli" class="docs-nav-link">CLI Reference</a></li>
+            <li><a href="#architecture" class="docs-nav-link">Architecture</a></li>
+            <li><a href="#safety" class="docs-nav-link">Safety & Security</a></li>
+            <li><a href="#testing" class="docs-nav-link">Testing</a></li>
+          </ul>
+        </nav>
+
+        <article class="docs-content">
+          <section id="getting-started">
+            <h1>Documentation</h1>
+            <p class="lead">Zynu-Websearch is a universal keyless web-search MCP server. It works with any AI agent that implements the Model Context Protocol.</p>
+          </section>
+
+          <section id="installation">
+            <h2>Installation</h2>
+            <h3>From PyPI</h3>
+            <pre><code>pip install zynu-websearch
+# With PDF support
+pip install zynu-websearch[pdf]</code></pre>
+
+            <h3>From Source</h3>
+            <pre><code>git clone https://github.com/izynu/Zynu-Websearch
+cd Zynu-Websearch
+pip install -e .[pdf]</code></pre>
+
+            <h3>Requirements</h3>
+            <ul>
+              <li>Python 3.10 or higher</li>
+              <li>Network access to search engines</li>
+            </ul>
+          </section>
+
+          <section id="mcp-registration">
+            <h2>MCP Registration</h2>
+
+            <h3>Claude Code</h3>
+            <pre><code>claude mcp add zynu-websearch --scope user -- zynu-websearch</code></pre>
+
+            <h3>Cursor</h3>
+            <p>Create <code>.cursor/mcp.json</code> in your project:</p>
+            <pre><code>{
+  "mcpServers": {
+    "zynu-websearch": {
+      "command": "zynu-websearch"
+    }
+  }
+}</code></pre>
+
+            <h3>Continue</h3>
+            <p>Add to <code>~/.continue/config.json</code>:</p>
+            <pre><code>{
+  "mcpServers": {
+    "zynu-websearch": {
+      "command": "zynu-websearch"
+    }
+  }
+}</code></pre>
+
+            <h3>Zed</h3>
+            <p>Add to <code>~/.config/zed/settings.json</code>:</p>
+            <pre><code>{
+  "mcp": {
+    "servers": {
+      "zynu-websearch": {
+        "command": "zynu-websearch"
+      }
+    }
+  }
+}</code></pre>
+
+            <h3>Generic MCP Client</h3>
+            <pre><code>{
+  "mcpServers": {
+    "zynu-websearch": {
+      "command": "zynu-websearch"
+    }
+  }
+}</code></pre>
+
+            <h3>HTTP/SSE Transport</h3>
+            <pre><code># HTTP (streamable)
+zynu-websearch --transport http --port 8000
+
+# SSE
+zynu-websearch --transport sse --port 8000</code></pre>
+            <p>Then configure your client to connect to <code>http://localhost:8000</code> (HTTP) or <code>http://localhost:8000/sse</code> (SSE).</p>
+          </section>
+
+          <section id="tools">
+            <h2>Tools Reference</h2>
+
+            <h3>web_search</h3>
+            <p>Multi-engine search with reciprocal rank fusion.</p>
+            <pre><code>web_search({
+  "query": "python async tutorial",
+  "limit": 10,
+  "engines": "web,news",        // or "brave,bing,github"
+  "site": "github.com",         // restrict to domain
+  "exclude": "stackoverflow.com", // exclude domains
+  "max_per_domain": 2,          // diversity
+  "strategy": "rrf",            // rrf, fast, api
+  "no_cache": false,
+  "timeout": 20.0
+})</code></pre>
+
+            <h3>search_engine</h3>
+            <p>Single engine raw results.</p>
+            <pre><code>search_engine({
+  "engine": "brave",
+  "query": "rust tutorial",
+  "limit": 10,
+  "site": "doc.rust-lang.org"
+})</code></pre>
+
+            <h3>fetch_url</h3>
+            <p>Fetch a page as markdown, text, or HTML. Optional query-focused extraction.</p>
+            <pre><code>fetch_url({
+  "url": "https://example.com/article",
+  "max_chars": 20000,
+  "fmt": "markdown",     // markdown, text, html
+  "query": "pricing"     // extract only relevant passages
+})</code></pre>
+
+            <h3>multi_fetch</h3>
+            <p>Fetch up to 12 URLs concurrently.</p>
+            <pre><code>multi_fetch({
+  "urls": ["https://a.com", "https://b.com"],
+  "max_chars": 8000,
+  "fmt": "markdown",
+  "query": "api reference",
+  "concurrency": 6
+})</code></pre>
+
+            <h3>list_engines</h3>
+            <pre><code>list_engines({ "verbose": false })</code></pre>
+
+            <h3>check_engines</h3>
+            <pre><code>check_engines({ "query": "test", "timeout": 15.0 })</code></pre>
+
+            <h3>suggest</h3>
+            <pre><code>suggest({ "query": "python as" })</code></pre>
+
+            <h3>expand_query</h3>
+            <pre><code>expand_query({ "query": "async programming" })</code></pre>
+
+            <h3>server_info</h3>
+            <pre><code>server_info({})</code></pre>
+          </section>
+
+          <section id="engines">
+            <h2>Search Engines</h2>
+
+            <h3>Web (HTML Scraping)</h3>
+            <table>
+              <thead>
+                <tr><th>Engine</th><th>Description</th><th>Groups</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>brave</td><td>Independent index, best quality</td><td>web, fast</td></tr>
+                <tr><td>bing</td><td>Broad coverage</td><td>web, fast</td></tr>
+                <tr><td>yahoo</td><td>Bing backend</td><td>web</td></tr>
+                <tr><td>duckduckgo</td><td>Lite HTML, no JavaScript</td><td>web, indie, fast</td></tr>
+                <tr><td>wiby</td><td>Independent/small sites</td><td>indie, web</td></tr>
+                <tr><td>marginalia</td><td>Small web focus</td><td>indie, web</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Web (API)</h3>
+            <table>
+              <thead>
+                <tr><th>Engine</th><th>Description</th><th>Groups</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>wikipedia</td><td>Article search</td><td>reference, web, fast</td></tr>
+                <tr><td>wikinews</td><td>News articles</td><td>news, reference</td></tr>
+                <tr><td>wikidata</td><td>Structured entities</td><td>reference</td></tr>
+                <tr><td>mwmbl</td><td>Open search API</td><td>web, indie</td></tr>
+              </tbody>
+            </table>
+
+            <h3>News (RSS)</h3>
+            <table>
+              <thead>
+                <tr><th>Engine</th><th>Description</th><th>Groups</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>bingnews</td><td>Structured XML, decoded redirects</td><td>news, fast</td></tr>
+                <tr><td>gnews</td><td>Google News RSS, publisher URLs</td><td>news, fast</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Code</h3>
+            <table>
+              <thead>
+                <tr><th>Engine</th><th>Description</th><th>Groups</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>github</td><td>Code search (rate limited)</td><td>code, web</td></tr>
+                <tr><td>gitlab</td><td>Global search</td><td>code</td></tr>
+                <tr><td>stackexchange</td><td>Stack Overflow</td><td>code, reference</td></tr>
+                <tr><td>npm</td><td>Package registry</td><td>code</td></tr>
+                <tr><td>crates</td><td>Rust crates</td><td>code</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Social</h3>
+            <table>
+              <thead>
+                <tr><th>Engine</th><th>Description</th><th>Groups</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>hn</td><td>Hacker News via Algolia</td><td>news, social, fast</td></tr>
+                <tr><td>lemmy</td><td>Federated search</td><td>social</td></tr>
+              </tbody>
+            </table>
+
+            <h3>Engine Groups</h3>
+            <p>Use groups in the <code>engines</code> parameter:</p>
+            <ul>
+              <li><code>web</code> — brave, bing, yahoo, duckduckgo, wiby, marginalia</li>
+              <li><code>news</code> — bingnews, gnews, hn</li>
+              <li><code>code</code> — github, gitlab, stackexchange, npm, crates</li>
+              <li><code>academic</code> — wikipedia, wikidata</li>
+              <li><code>social</code> — hn, lemmy</li>
+              <li><code>indie</code> — wiby, marginalia, duckduckgo, mwmbl</li>
+              <li><code>fast</code> — brave, bing, duckduckgo, bingnews, gnews, hn, wikipedia</li>
+              <li><code>api</code> — all API-based engines</li>
+              <li><code>all</code> — all enabled engines</li>
+            </ul>
+          </section>
+
+          <section id="configuration">
+            <h2>Configuration</h2>
+            <p>All settings via environment variables:</p>
+            <table>
+              <thead>
+                <tr><th>Variable</th><th>Default</th><th>Description</th></tr>
+              </thead>
+              <tbody>
+                <tr><td>ZYNU_WEBSEARCH_TIMEOUT</td><td>20</td><td>Request timeout (seconds)</td></tr>
+                <tr><td>ZYNU_WEBSEARCH_FETCH_TIMEOUT</td><td>30</td><td>Page fetch timeout</td></tr>
+                <tr><td>ZYNU_WEBSEARCH_RETRIES</td><td>2</td><td>Retry attempts</td></tr>
+                <tr><td>ZYNU_WEBSEARCH_CONCURRENCY</td><td>8</td><td>Parallel workers</td></tr>
+                <tr><td>ZYNU_WEBSEARCH_CACHE</td><td>1</td><td>Enable TTL cache</td></tr>
+                <tr><td>ZYNU_WEBSEARCH_SEARCH_TTL</td><td>300</td><td>Search cache TTL (seconds)</td></tr>
+                <tr><td>ZYNU_WEBSEARCH_FETCH_TTL</td><td>900</td><td>Fetch cache TTL</td></tr>
+                <tr><td>ZYNU_WEBSEARCH_MAX_RESULTS</td><td>50</td><td>Result limit cap</td></tr>
+                <tr><td>ZYNU_WEBSEARCH_MAX_DOWNLOAD</td><td>5242880</td><td>Max download per fetch (5MB)</td></tr>
+                <tr><td>ZYNU_WEBSEARCH_ALLOW_PRIVATE</td><td>0</td><td>Allow private IPs (SSRF risk)</td></tr>
+                <tr><td>ZYNU_WEBSEARCH_RELEVANCE_FILTER</td><td>1</td><td>Drop off-topic results</td></tr>
+                <tr><td>ZYNU_WEBSEARCH_PROXY</td><td>—</td><td>Proxy URL</td></tr>
+              </tbody>
+            </table>
+          </section>
+
+          <section id="cli">
+            <h2>CLI Reference</h2>
+            <pre><code>zynu-websearch --version
+zynu-websearch --list [--verbose]
+zynu-websearch --selftest [--query "..."] [--timeout 15]
+zynu-websearch --search "query" [--engines web,news] [--limit 10] [--site github.com]
+zynu-websearch --fetch URL [--max-chars 20000] [--fmt markdown|text|html]
+zynu-websearch --transport http --host 0.0.0.0 --port 8000</code></pre>
+          </section>
+
+          <section id="architecture">
+            <h2>Architecture</h2>
+
+            <h3>Reciprocal Rank Fusion</h3>
+            <p>Results from multiple engines are fused using RRF: <code>score = Σ 1/(k + rank)</code> where k=60. Agreement is tracked per index family — Bing, Yahoo, and DuckDuckGo all use the Bing index, so they count as one independent signal.</p>
+
+            <h3>Off-Topic Filtering</h3>
+            <p>Keyless engines sometimes return SERPs for completely different queries. Results sharing no significant terms with the query are dropped before fusion. If every engine returns off-topic results, the call returns an error instead of passing junk through.</p>
+
+            <h3>Caching</h3>
+            <p>5-minute TTL cache for searches, 15-minute for fetches. Cache key covers every result-affecting parameter. Empty results from engine failures are not cached.</p>
+
+            <h3>Circuit Breakers</h3>
+            <p>Per-engine circuit breakers (5 failures → open, 60s timeout → half-open, 2 successes → closed). Prevents hammering failing engines.</p>
+          </section>
+
+          <section id="safety">
+            <h2>Safety & Security</h2>
+
+            <h3>SSRF Protection</h3>
+            <ul>
+              <li>Only HTTP/HTTPS schemes allowed</li>
+              <li>No credentials in URLs</li>
+              <li>Ports restricted to 80, 443, 8080, 8443</li>
+              <li>Hostname resolved — every IP must be public (no loopback, RFC1918, link-local, CGNAT, multicast, reserved, IPv6 unique-local, documentation, 6to4, Teredo)</li>
+              <li>Metadata endpoints blocked (169.254.169.254, metadata.google.internal, etc.)</li>
+              <li>Redirects followed manually with re-validation at each hop (max 5)</li>
+              <li>Responses streamed and aborted past 5MB</li>
+            </ul>
+
+            <h3>Set ZYNU_WEBSEARCH_ALLOW_PRIVATE=1</h3>
+            <p>To allow intranet fetching (not recommended for production).</p>
+          </section>
+
+          <section id="testing">
+            <h2>Testing</h2>
+            <pre><code># Unit tests (offline)
+pytest tests/ -q
+
+# Live network tests
+pytest tests/ -q -m live
+
+# Full engine health check
+zynu-websearch --selftest</code></pre>
+          </section>
+        </article>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav class="footer-nav">
+        <a href="/docs.html">Documentation</a>
+        <a href="/privacy.html">Privacy Policy</a>
+        <a href="/terms.html">Terms of Service</a>
+        <a href="https://github.com/izynu/Zynu-Websearch" target="_blank" rel="noopener">GitHub</a>
+      </nav>
+      <p class="copyright">MIT Licensed · Copyright © 2024 Zynu</p>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
