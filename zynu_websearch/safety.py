@@ -6,7 +6,7 @@ import ipaddress
 import socket
 from dataclasses import dataclass
 from typing import Optional
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urljoin
 
 from .config import CONFIG
 
@@ -122,8 +122,13 @@ def validate_url(url: str, allow_private: Optional[bool] = None) -> tuple[str, s
     return hostname, normalized
 
 
+# Forward declaration for type hint
+class HttpClient:
+    pass
+
+
 async def validate_redirect_chain(
-    client: "httpx.AsyncClient",
+    client: HttpClient,
     url: str,
     max_redirects: Optional[int] = None,
 ) -> str:
@@ -144,11 +149,10 @@ async def validate_redirect_chain(
         visited.add(current_url)
 
         hostname, safe_url = validate_url(current_url)
-        parsed = urlparse(safe_url)
 
         # Make HEAD request to check redirect
         try:
-            resp = await client.head(safe_url, follow_redirects=False, timeout=10.0)
+            resp = await client.head(safe_url)
         except Exception as e:
             raise SafetyError(f"Request failed: {e}", current_url)
 
@@ -157,14 +161,9 @@ async def validate_redirect_chain(
             if not location:
                 break
             # Resolve relative redirects
-            from urllib.parse import urljoin
             current_url = urljoin(safe_url, location)
             continue
         else:
             break
 
     return current_url
-
-
-# Import httpx for type hints
-import httpx

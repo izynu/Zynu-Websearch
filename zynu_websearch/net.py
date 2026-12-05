@@ -10,6 +10,7 @@ import time
 from contextlib import asynccontextmanager
 from dataclasses import dataclass, field
 from typing import Any, Optional
+from urllib.parse import urlparse
 
 import httpx
 
@@ -117,22 +118,35 @@ class HttpClient:
         self.user_agents = user_agents or CONFIG.user_agents
         self.rate_limiter = RateLimiter()
         self._client: Optional[httpx.AsyncClient] = None
+        self._client_lock = asyncio.Lock()
+
+    async def _ensure_client(self) -> httpx.AsyncClient:
+        """Lazily create the HTTP client."""
+        if self._client is None:
+            async with self._client_lock:
+                if self._client is None:
+                    limits = httpx.Limits(max_connections=CONFIG.concurrency, max_keepalive_connections=20)
+                    self._client = httpx.AsyncClient(
+                        timeout=self.timeout,
+                        limits=limits,
+                        proxy=self.proxy,
+                        follow_redirects=False,
+                    )
+        return self._client
+
+    async def aclose(self) -> None:
+        """Close the HTTP client."""
+        if self._client is not None:
+            await self._client.aclose()
+            self._client = None
 
     @asynccontextmanager
     async def lifespan(self):
         """Context manager for client lifecycle."""
-        limits = httpx.Limits(max_connections=CONFIG.concurrency, max_keepalive_connections=20)
-        self._client = httpx.AsyncClient(
-            timeout=self.timeout,
-            limits=limits,
-            proxy=self.proxy,
-            follow_redirects=False,  # We handle redirects manually
-        )
         try:
             yield self
         finally:
-            await self._client.aclose()
-            self._client = None
+            await self.aclose()
 
     def _headers(self, extra: Optional[dict[str, str]] = None) -> dict[str, str]:
         headers = {
@@ -153,12 +167,13 @@ class HttpClient:
         **kwargs,
     ) -> httpx.Response:
         """Execute request with retry logic."""
+        client = await self._ensure_client()
         last_error = None
 
         for attempt in range(self.retries + 1):
             try:
                 await self.rate_limiter.acquire(urlparse(url).hostname or "")
-                resp = await self._client.request(method, url, **kwargs)
+                resp = await client.request(method, url, **kwargs)
                 return resp
             except (httpx.TimeoutException, httpx.NetworkError) as e:
                 last_error = e
@@ -185,7 +200,7 @@ class HttpClient:
         hostname, safe_url = validate_url(url)
 
         if validate_redirects:
-            final_url = await validate_redirect_chain(self._client, safe_url)
+            final_url = await validate_redirect_chain(self, safe_url)
         else:
             final_url = safe_url
 
@@ -228,6 +243,7 @@ class HttpClient:
             return text[:max_chars]
         return text
 
-
-# URL parsing helper
-from urllib.parse import urlparse
+    async def head(self, url: str, headers: Optional[dict[str, str]] = None) -> httpx.Response:
+        """HEAD request for redirect validation."""
+        client = await self._ensure_client()
+        return await client.head(url, headers=self._headers(headers), follow_redirects=False)
