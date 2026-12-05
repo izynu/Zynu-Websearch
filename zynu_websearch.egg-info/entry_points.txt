@@ -1,2 +1,0 @@
-[console_scripts]
-zynu-websearch = zynu_websearch.cli:main
