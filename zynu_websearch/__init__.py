@@ -5,12 +5,12 @@ __author__ = "Zynu"
 __license__ = "MIT"
 
 from .server import run
-from .types import SearchResult, FetchResult, EngineInfo
+from .types import SearchResponse, FetchResponse, EngineInfo
 
 __all__ = [
     "run",
-    "SearchResult",
-    "FetchResult",
+    "SearchResponse",
+    "FetchResponse",
     "EngineInfo",
     "__version__",
 ]

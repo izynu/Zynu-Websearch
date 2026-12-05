@@ -1,7 +1,7 @@
 """Configuration for Zynu-Websearch via environment variables."""
 
 import os
-from dataclasses import dataclass
+from dataclasses import dataclass, field
 from typing import Optional
 
 
@@ -50,13 +50,13 @@ class Config:
     max_redirects: int = int(os.getenv("ZYNU_WEBSEARCH_MAX_REDIRECTS", "5"))
 
     # Rate limiting per host (requests per second)
-    rate_limits: dict[str, float] = {
-        "arxiv.org": 0.33,      # 3s between requests
+    rate_limits: dict[str, float] = field(default_factory=lambda: {
+        "arxiv.org": 0.33,
         "pubmed.ncbi.nlm.nih.gov": 0.33,
         "api.openverse.org": 1.0,
         "commons.wikimedia.org": 1.0,
         "archive.org": 0.5,
-    }
+    })
 
 
 CONFIG = Config()
